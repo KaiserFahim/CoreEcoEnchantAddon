@@ -1,0 +1,96 @@
+# /ceea shop. Slots are zero-based. Supported currencies:
+# exp (raw XP), level, money (Vault + economy provider), diamonds, gold, emeralds.
+# Commands are optional and run after a successful purchase. Only trusted server
+# administrators should edit command lists. %player% is the purchaser's exact name.
+enabled: true
+title: '&8Core Enchanter'
+rows: 6
+entries:
+  white-scroll:
+    enabled: true
+    slot: 12
+    item: 'whitescroll 1'
+    price: 1500
+    currency: exp
+  black-scroll:
+    enabled: true
+    slot: 13
+    item: 'blackscroll 1 75'
+    price: 2000
+    currency: exp
+  elite-increaser:
+    enabled: true
+    slot: 14
+    item: 'slotincreaser 1 ELITE'
+    price: 3000
+    currency: exp
+  secret-dust:
+    enabled: true
+    slot: 15
+    item: 'secret 1 ELITE'
+    price: 500
+    currency: exp
+  magic-dust:
+    enabled: true
+    slot: 16
+    item: 'magic 1 ELITE 5'
+    price: 750
+    currency: exp
+  randomizer:
+    enabled: true
+    slot: 19
+    item: 'randomizer 1 ELITE'
+    price: 750
+    currency: exp
+  rename:
+    enabled: true
+    slot: 20
+    item: 'renametag 1'
+    price: 500
+    currency: exp
+  blocks:
+    enabled: true
+    slot: 21
+    item: 'blocktrak 1'
+    price: 1000
+    currency: exp
+  players:
+    enabled: true
+    slot: 22
+    item: 'stattrak 1'
+    price: 1000
+    currency: exp
+  mobs:
+    enabled: true
+    slot: 23
+    item: 'mobtrak 1'
+    price: 1000
+    currency: exp
+  transmog:
+    enabled: true
+    slot: 24
+    item: 'transmog 1'
+    price: 500
+    currency: exp
+  holy:
+    enabled: true
+    slot: 25
+    item: 'holywhitescroll 1'
+    price: 5000
+    currency: exp
+  orb:
+    enabled: true
+    slot: 31
+    item: 'orb 1 ARMOR 10 75'
+    price: 3000
+    currency: exp
+# To add a command-only entry, omit item and supply material, name and commands:
+#  other-menu:
+#    enabled: true
+#    slot: 40
+#    material: ANVIL
+#    name: '&aAnother menu'
+#    price: 0
+#    currency: exp
+#    console-commands: []
+#    player-commands: ['your-menu-command']

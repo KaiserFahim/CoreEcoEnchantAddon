@@ -1,0 +1,44 @@
+name: CoreEcoEnchantAddon
+version: 1.2.0
+main: io.github.coreeco.addon.CoreEcoEnchantAddon
+api-version: '26.2'
+description: Scrolls, dust, trackers, orbs and acquisition systems for EcoEnchants.
+authors: [Kaiser-Fahim]
+depend: [eco, EcoEnchants]
+softdepend: [Vault]
+commands:
+  coreecoenchantaddon:
+    aliases: [ceea, coreeco, ecoaddon]
+    description: CoreEcoEnchantAddon items, books, shop and administration.
+    usage: /ceea help
+    permission: coreeco.command
+permissions:
+  coreeco.player:
+    default: false
+    description: Opt-in bundle for normal player commands, item use and the shop.
+    children:
+      coreeco.command: true
+      coreeco.use: true
+      coreeco.player.shop: true
+  coreeco.command:
+    default: false
+    description: Access normal addon commands. Does not grant administrator commands.
+  coreeco.admin:
+    default: op
+    description: Give items/books, reload, disable, purge and inspect items.
+    children:
+      coreeco.command: true
+  coreeco.use:
+    default: false
+    description: Use enabled addon items and books.
+  coreeco.player.shop:
+    default: false
+    description: Open the addon enchanter.
+    children:
+      coreeco.command: true
+  coreeco.rename.colors:
+    default: false
+    description: Use legacy color codes in item names.
+  coreeco.bypass.slots:
+    default: false
+    description: Bypass addon custom enchantment slot limits.
