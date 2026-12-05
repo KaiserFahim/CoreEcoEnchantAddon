@@ -1,0 +1,205 @@
+# Delete an entire item section OR set enabled: false to disable new uses and obtaining.
+# Existing enhancements already applied to gear remain. Use /ceea strip to remove those.
+# Every item supports: material, name, lore, glow, custom-model-data, item-model,
+# permission, world-blacklist, targets and material-blacklist.
+# Targets: ALL/EQUIPMENT, TOOL, WEAPON, ARMOR, BOOK, or exact material names.
+# Names/lore accept & colors or MiniMessage. Item-model accepts namespace:key.
+items:
+  whitescroll:
+    enabled: true
+    description: 'Protects equipment from destruction when an addon enchantment book fails.'
+    material: PAPER
+    name: '&f&lWhite Scroll'
+    lore: ['&7Protects equipment from a failed enchantment.', '&eDrag onto equipment to apply.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [ALL]
+    material-blacklist: []
+    consume-on-failure: true
+  slotincreaser:
+    enabled: true
+    description: 'Increases total custom enchantment slots by the amount configured for its group.'
+    material: ENDER_EYE
+    name: '%group-color%&l%group% Slot Increaser'
+    lore: ['&7Adds &a%slots% &7enchantment slots.', '&eDrag onto equipment to apply.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [ALL]
+    material-blacklist: []
+  mystery:
+    enabled: true
+    description: 'Unusable residue from Secret Dust. It has no enchantment-boosting effect.'
+    material: GUNPOWDER
+    name: '&7Mystery Dust'
+    lore: ['&7Residue from an unsuccessful Secret Dust reveal.', '&8This dust cannot improve enchantment books.']
+    glow: false
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [BOOK]
+    material-blacklist: []
+  secret:
+    enabled: true
+    description: 'Right-click to reveal group-specific Magic Dust or unusable Mystery Dust.'
+    material: FIRE_CHARGE
+    name: '%group-color%&l%group% Secret Dust'
+    lore: ['&7Contains Magic Dust or Mystery Dust.', '&eHold and right-click to reveal.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [BOOK]
+    material-blacklist: []
+    magic-chance: 50
+  magic:
+    enabled: true
+    description: 'Raises a matching-group book success chance and optionally lowers its destroy chance.'
+    material: SUGAR
+    name: '%group-color%&l%group% Magic Dust'
+    lore: ['&a+%percent%% success chance', '&7For %group% enchantment books.', '&eDrag onto one book.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [BOOK]
+    material-blacklist: []
+    percent-min: 1
+    percent-max: 10
+    lower-destroy: true
+  blackscroll:
+    enabled: true
+    description: 'Removes one random EcoEnchants enchantment and returns it as a chance-bearing book.'
+    material: INK_SAC
+    name: '&8&lBlack Scroll'
+    lore: ['&7Extracts one random custom enchantment.', '&7Returned book success: &f%success-display%', '&eDrag onto equipment to extract.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [ALL]
+    material-blacklist: []
+    # 0 means random success on the RETURNED BOOK; extraction itself does not fail.
+    book-success: 0
+    excluded-enchantments: []
+  randomizer:
+    enabled: true
+    description: 'Rerolls success and destroy percentages on a book from the same group.'
+    material: PAPER
+    name: '%group-color%&l%group% Randomization Scroll'
+    lore: ['&7Rerolls success and destroy chances.', '&7For %group% enchantment books.', '&eDrag onto one book.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [BOOK]
+    material-blacklist: []
+  renametag:
+    enabled: true
+    description: 'Renames equipment through chat or /ceea rename, with configurable filtering.'
+    material: NAME_TAG
+    name: '&6&lItem NameTag'
+    lore: ['&7Rename a piece of equipment.', '&eDrag onto equipment, then type its new name.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [ALL]
+    material-blacklist: []
+    max-length: 48
+    colors: true
+    formatting: false
+    word-blacklist: []
+  blocktrak:
+    enabled: true
+    description: 'Attaches a persistent counter for successfully broken blocks.'
+    material: SLIME_BALL
+    name: '&a&lBlockTrak Creator'
+    lore: ['&7Tracks blocks mined with a tool.', '&eDrag onto a tool to apply.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [TOOL]
+    material-blacklist: []
+  stattrak:
+    enabled: true
+    description: 'Attaches a persistent player-kill counter, including attributed projectile kills.'
+    material: MAGMA_CREAM
+    name: '&e&lStatTrak Creator'
+    lore: ['&7Tracks player kills with a weapon.', '&eDrag onto a weapon to apply.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [WEAPON]
+    material-blacklist: []
+  mobtrak:
+    enabled: true
+    description: 'Attaches a persistent non-player mob-kill counter.'
+    material: PRISMARINE_CRYSTALS
+    name: '&b&lMobTrak Creator'
+    lore: ['&7Tracks mobs killed with a weapon.', '&eDrag onto a weapon to apply.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [WEAPON]
+    material-blacklist: []
+  transmog:
+    enabled: true
+    description: 'Sorts enchantment display by group and name, with an optional enchantment count in the item name.'
+    material: PAPER
+    name: '&d&lTransmog Scroll'
+    lore: ['&7Organizes enchantments by rarity.', '&7Shows the enchantment count on the item.', '&eDrag onto enchanted equipment.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [ALL]
+    material-blacklist: []
+  holywhitescroll:
+    enabled: true
+    description: 'Keeps protected equipment after death, consuming protection once unless configured otherwise.'
+    material: PAPER
+    name: '&6&lHoly White Scroll'
+    lore: ['&7Keeps a piece of equipment after death.', '&7Protection is consumed when it saves the item.', '&eDrag onto equipment to apply.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [ALL]
+    material-blacklist: []
+    consume-on-death: true
+  orb:
+    enabled: true
+    description: 'Attempts to raise matching equipment to a specified total enchantment slot capacity.'
+    material: MAGMA_CREAM
+    name: '&d&l%target% Enchantment Orb'
+    lore: ['&7Raises total slot capacity to &f%capacity%&7.', '&7Success chance: &a%success%%', '&eDrag onto matching equipment.']
+    glow: true
+    custom-model-data: 0
+    item-model: ''
+    permission: ''
+    world-blacklist: []
+    targets: [ALL]
+    material-blacklist: []
+    max-slots: 10
+    success: 100
+    max-uses: 5

@@ -1,0 +1,196 @@
+# SPECIAL ITEMS ONLY. Keep EcoEnchants' own villager/loot/book settings enabled as desired.
+# These sources can run together with EcoEnchants; there is no native-source exclusion guard.
+# Sources are opt-in. /ceea reload applies edits to future acquisitions, not existing trades/loot.
+# Probabilities are percentages: chance * item-multiplier, capped at 100.
+# pass-through-chance skips the entire item roll. After each successful item,
+# divide the multiplier by reduction; cap limits successful rules per event.
+# Rules are shuffled to avoid favoring the first item. Two villagers may roll the same item.
+# Empty worlds/categories mean any allowed world/category. Per-item disable/blacklists apply.
+loot:
+  enabled: false
+  pass-through-chance: 0
+  item-multiplier: 1.0
+  reduction: 7.5
+  cap: 3
+  include-plugin-generated: false
+  rules:
+    white-scroll:
+      enabled: true
+      chance: 5
+      worlds: []
+      tables: [minecraft:chests/simple_dungeon, minecraft:chests/abandoned_mineshaft]
+      item: 'whitescroll 1'
+    black-scroll:
+      enabled: true
+      chance: 3
+      worlds: []
+      tables: [minecraft:chests/end_city_treasure]
+      item: 'blackscroll 1 75'
+    elite-increaser:
+      enabled: true
+      chance: 2
+      worlds: []
+      tables: [minecraft:chests/end_city_treasure]
+      item: 'slotincreaser 1 ELITE'
+    secret-dust:
+      enabled: true
+      chance: 5
+      worlds: []
+      tables: [minecraft:chests/simple_dungeon, minecraft:chests/abandoned_mineshaft]
+      item: 'secret 1 SIMPLE'
+
+villagers:
+  enabled: false
+  pass-through-chance: 25
+  item-multiplier: 1.0
+  reduction: 5 # No subsequent roll: a newly acquired trade can offer only one item.
+  cap: 1
+  # Only non-book newly acquired offers may be replaced. Buying/selling plain or
+  # enchanted books, existing addon offers and Eco-enchanted equipment are preserved.
+  # Restocking/opening the menu/reloading does NOT reroll existing offers.
+  # Each rule may choose professions/worlds, probability, emerald price, uses and XP.
+  rules:
+    librarian-white-scroll:
+      chance: 5
+      worlds: []
+      professions: [librarian]
+      item: 'whitescroll 1'
+      emeralds-min: 12
+      emeralds-max: 32
+      max-uses: 6
+      villager-xp: 5
+    librarian-black-scroll:
+      chance: 3
+      worlds: []
+      professions: [librarian]
+      item: 'blackscroll 1 75'
+      emeralds-min: 16
+      emeralds-max: 40
+      max-uses: 4
+      villager-xp: 5
+    librarian-secret-dust:
+      chance: 5
+      worlds: []
+      professions: [librarian]
+      item: 'secret 1 SIMPLE'
+      emeralds-min: 4
+      emeralds-max: 12
+      max-uses: 8
+      villager-xp: 3
+    librarian-magic-dust:
+      chance: 3
+      worlds: []
+      professions: [librarian]
+      item: 'magic 1 ELITE 5'
+      emeralds-min: 8
+      emeralds-max: 20
+      max-uses: 6
+      villager-xp: 3
+    librarian-randomizer:
+      chance: 4
+      worlds: []
+      professions: [librarian]
+      item: 'randomizer 1 ELITE'
+      emeralds-min: 8
+      emeralds-max: 20
+      max-uses: 6
+      villager-xp: 3
+    librarian-transmog:
+      chance: 4
+      worlds: []
+      professions: [librarian]
+      item: 'transmog 1'
+      emeralds-min: 6
+      emeralds-max: 16
+      max-uses: 6
+      villager-xp: 3
+    librarian-nametag:
+      chance: 5
+      worlds: []
+      professions: [librarian]
+      item: 'renametag 1'
+      emeralds-min: 4
+      emeralds-max: 12
+      max-uses: 8
+      villager-xp: 3
+    toolsmith-increaser:
+      chance: 4
+      worlds: []
+      professions: [toolsmith]
+      item: 'slotincreaser 1 ELITE'
+      emeralds-min: 16
+      emeralds-max: 40
+      max-uses: 4
+      villager-xp: 5
+    toolsmith-blocktrak:
+      chance: 5
+      worlds: []
+      professions: [toolsmith]
+      item: 'blocktrak 1'
+      emeralds-min: 8
+      emeralds-max: 24
+      max-uses: 6
+      villager-xp: 3
+    weaponsmith-stattrak:
+      chance: 5
+      worlds: []
+      professions: [weaponsmith]
+      item: 'stattrak 1'
+      emeralds-min: 8
+      emeralds-max: 24
+      max-uses: 6
+      villager-xp: 3
+    weaponsmith-mobtrak:
+      chance: 5
+      worlds: []
+      professions: [weaponsmith]
+      item: 'mobtrak 1'
+      emeralds-min: 8
+      emeralds-max: 24
+      max-uses: 6
+      villager-xp: 3
+    weaponsmith-orb:
+      chance: 3
+      worlds: []
+      professions: [weaponsmith]
+      item: 'orb 1 WEAPON 10 75'
+      emeralds-min: 20
+      emeralds-max: 48
+      max-uses: 4
+      villager-xp: 5
+    armorer-holy-scroll:
+      chance: 2
+      worlds: []
+      professions: [armorer]
+      item: 'holywhitescroll 1'
+      emeralds-min: 24
+      emeralds-max: 48
+      max-uses: 4
+      villager-xp: 5
+    armorer-orb:
+      chance: 3
+      worlds: []
+      professions: [armorer]
+      item: 'orb 1 ARMOR 10 75'
+      emeralds-min: 20
+      emeralds-max: 48
+      max-uses: 4
+      villager-xp: 5
+
+mobs:
+  enabled: false
+  pass-through-chance: 0
+  item-multiplier: 1.0
+  reduction: 5
+  cap: 2
+  rules:
+    zombie-dust:
+      chance: 2
+      worlds: []
+      entities: [ZOMBIE, HUSK, DROWNED]
+      item: 'secret 1 SIMPLE'
+    boss-scroll:
+      chance: 25
+      worlds: []
+      entities: [WITHER, ENDER_DRAGON]
+      item: 'blackscroll 1 75'

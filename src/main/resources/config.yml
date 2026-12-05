@@ -1,0 +1,50 @@
+# CoreEcoEnchantAddon 1.2.0 — Paper 26.2 / Java 25
+# Changes take effect with /ceea reload. Invalid reloads leave the last valid configuration active.
+enabled: true
+default-group: SIMPLE
+world-blacklist: []
+# Creative inventory copying can duplicate items. Normal survival use is the default.
+allow-creative-use: false
+
+slots:
+  enabled: true
+  base: 5
+  maximum: 15
+  max-increaser-uses: 10
+  # false counts only enchantments actually registered by EcoEnchants.
+  count-vanilla: false
+
+books:
+  enabled: true
+  chances: true
+  destroy-on-failure: true
+  # Take ownership of dragging ordinary EcoEnchants books onto equipment as well.
+  handle-native-drag: true
+  # Keeping this false prevents bypassing book chances by applying books in an anvil.
+  # Tagged addon books ALWAYS use drag/drop, even if this option is true.
+  allow-native-anvil: false
+  lore:
+    - '&aSuccess: %success%%'
+    - '&cDestroy on failure: %destroy%%'
+    - '&7Group: %group%'
+    - '&eDrag onto equipment to apply.'
+  success:
+    min: 25
+    max: 100
+  # Destroy chance is rolled only AFTER application fails. It is not 100 minus success.
+  destroy:
+    min: 0
+    max: 25
+
+transmog:
+  name-count: true
+  # Groups may map to any EcoEnchants rarities in groups.yml.
+  group-order: [SIMPLE, UNIQUE, ELITE, ULTIMATE, LEGENDARY, HEROIC]
+
+display:
+  slots: '&7Enchantment slots: &f%used%/%capacity%'
+  white: '&fProtected from enchantment failure'
+  holy: '&6Protected on death'
+  blocktrak: '&aBlocks mined: &f%count%'
+  stattrak: '&ePlayer kills: &f%count%'
+  mobtrak: '&bMob kills: &f%count%'

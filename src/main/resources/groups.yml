@@ -1,0 +1,34 @@
+# These are addon item tiers, mapped to real EcoEnchants rarities through its API.
+# The group on a Slot Increaser controls how MANY slots it adds, not which enchants fit.
+# HEROIC is only a tier name here. There are no armor-set Heroic Upgrade items.
+groups:
+  SIMPLE:
+    color: '&f'
+    rarities: [common]
+    slot-add: 1
+    slot-success: 100
+  UNIQUE:
+    color: '&a'
+    rarities: [uncommon]
+    slot-add: 1
+    slot-success: 100
+  ELITE:
+    color: '&b'
+    rarities: [rare]
+    slot-add: 2
+    slot-success: 100
+  ULTIMATE:
+    color: '&e'
+    rarities: [epic]
+    slot-add: 3
+    slot-success: 100
+  LEGENDARY:
+    color: '&6'
+    rarities: [legendary]
+    slot-add: 4
+    slot-success: 100
+  HEROIC:
+    color: '&d'
+    rarities: [special, veryspecial]
+    slot-add: 5
+    slot-success: 100

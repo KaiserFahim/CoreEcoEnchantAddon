@@ -1,0 +1,11 @@
+{
+  "name": "CoreEcoEnchantAddon",
+  "repo": "CoreEcoEnchantAddon",
+  "version": "local-source",
+  "live": false,
+  "artifact": null,
+  "sha256": null,
+  "source_root": "G:/Github Repos/CoreEcoEnchantAddon",
+  "source_files": [],
+  "source_build_match": "not rebuilt"
+}
